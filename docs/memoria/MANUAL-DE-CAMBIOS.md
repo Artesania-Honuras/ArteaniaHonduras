@@ -458,3 +458,49 @@ git revert e3a5d24
 ```
 
 Vuelve el mensaje ambiguo. No afecta a ninguna otra comprobación.
+
+---
+
+### C-12 — Actualizaciones de seguridad de vite y parse5
+
+- **Fecha:** 2026-12-24
+- **Commits:** `d76f097` — *"chore(deps): bump vite (#12)"* · `40ec87d` — *"chore(deps): bump parse5, hast-util-from-html and hast-util-raw (#13)"*
+- **Alcance:** `package-lock.json` (solo dependencias transitivas; `package.json` no cambia)
+- **Estado:** aplicado y desplegado
+
+**Qué se hizo**
+
+Se aplicaron las dos actualizaciones que preparó Dependabot tras las alertas de seguridad de GitHub
+(vite, crítica, 22 dic; parse5, alta, 23 dic).
+
+| Paquete | Antes | Después |
+| ------- | ----- | ------- |
+| `vite` (el que usa Astro) | 6.4.4 | 6.4.6 |
+| `vite` (el que usa Tailwind) | 8.3.4 | 8.4.4 |
+| `parse5` | 7.3.0 | 8.1.1 |
+| `hast-util-from-html` | 2.0.3 | 2.1.0 |
+| `hast-util-raw` | 9.1.0 | 9.2.2 |
+
+**Por qué**
+
+Cierra las dos alertas antes de las ventas de Navidad. `parse5` sube de versión mayor, pero solo
+como dependencia de `hast-util-from-html` y `hast-util-raw`, cuyas nuevas versiones menores lo exigen
+(`^8.0.0` y `^8.1.0`); el código del sitio no lo usa directamente.
+
+**Evidencia**
+
+| Métrica | Resultado | Cómo se midió |
+| ------- | --------- | ------------- |
+| CI de cada PR | ✅ verde (#12 y #13) | GitHub Actions, "Verificar y construir" |
+| Conflicto entre los dos cambios | ninguno | fusión local de ambas ramas |
+| CI en master tras cada fusión | ✅ verde (`d76f097`, `40ec87d`) | GitHub Actions |
+| Despliegue en Pages | ✅ verde (`d76f097`, `40ec87d`) | GitHub Actions, "Desplegar en GitHub Pages" |
+| Portada publicada | carga, con título y encabezado correctos | lectura de la página publicada |
+
+**Cómo revertirlo**
+
+```bash
+git revert 40ec87d d76f097
+```
+
+Vuelve a dejar las dos vulnerabilidades abiertas.

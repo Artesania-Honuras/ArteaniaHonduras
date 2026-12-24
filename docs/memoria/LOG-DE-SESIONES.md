@@ -5,7 +5,7 @@ tags:
   - proyecto
   - memoria
   - sesiones
-actualizado: 2026-10-15
+actualizado: 2026-12-24
 estado: vigente
 ---
 
@@ -13,6 +13,26 @@ estado: vigente
 
 Bitácora de lo que se hizo, lo que se rompió, lo que se decidió y lo que quedó abierto.
 Formato en [PLANTILLAS](PLANTILLAS.md). Lo más reciente, arriba.
+
+---
+
+### S-07 — 2026-12-24 · Actualizaciones de seguridad de vite y parse5
+
+- **Objetivo declarado:** aplicar los dos cambios de seguridad que preparó GitHub (vite y parse5).
+
+**Qué se hizo**
+
+Se revisaron los PR #12 y #13 de Dependabot (CI en verde, sin conflicto entre sí) y se fusionaron
+en master. CI y despliegue en verde para ambos commits. Registrado en C-12.
+
+**Qué se rompió**
+
+Nada.
+
+**Qué quedó abierto**
+
+Siguen abiertos otros PR de Dependabot que no se tocaron (#3, #4, #5, #7, #8, #9, #11), entre ellos
+el salto de Astro 5 a 7.
 
 ---
 
